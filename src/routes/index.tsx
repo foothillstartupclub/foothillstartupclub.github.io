@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Instagram,
   Linkedin,
+  Link2,
   LockKeyhole,
   Menu,
   MessageCircle,
@@ -397,10 +398,14 @@ function FoothillStartupClubPage() {
               Startup Launchpad is a place to keep learning, testing, and moving an idea forward. Explore the program
               and see where it can take you next.
             </p>
-            <a className="button button-cream" href="#" onClick={(event) => event.preventDefault()}>
+            <a
+              className="button button-cream"
+              href="https://www.foothill.edu/eti/startup-launchpad/index.html"
+              target="_blank"
+              rel="noreferrer"
+            >
               Visit Startup Launchpad <ExternalLink size={16} />
             </a>
-            <span className="url-note">Official link coming soon.</span>
           </div>
         </section>
 
@@ -601,6 +606,9 @@ function FoothillStartupClubPage() {
           </a>
           <a href="https://discord.gg/j4RYpmdyXg" target="_blank" rel="noreferrer">
             <MessageCircle size={17} /> Discord
+          </a>
+          <a href="https://linktr.ee/foothill.startupclub" target="_blank" rel="noreferrer">
+            <Link2 size={17} /> Linktree
           </a>
           <a href="#" onClick={(event) => event.preventDefault()}>
             <MessageCircle size={17} /> WhatsApp — link soon
