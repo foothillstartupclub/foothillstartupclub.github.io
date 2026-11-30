@@ -1,24 +1,38 @@
-# Bolt to Lovable
+# Foothill Startup Club
 
-/skill:migrate-external-project Source: Bolt. Migrate the attached project into Lovable.
+Website for the Foothill Startup Club: a student-led space for curiosity,
+experimentation, and building projects.
 
-This project was built with [Lovable](https://lovable.dev).
+Live site: https://foothillstartupclub.github.io/
 
-## Build with Lovable
+## Stack
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8ced1c3e-13f1-4439-bb05-b60523c995cc).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- React + TanStack Start (static SPA build)
+- Vite
+- Tailwind CSS v4
+- Supabase (auth + Postgres, external project)
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+```bash
+bun install
+bun run dev
+```
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Build
+
+```bash
+bun run build
+```
+
+The static site is generated in `.output/public` and deployed to GitHub Pages by
+`.github/workflows/deploy-github-pages.yml` on push to `main`.
+
+## Database
+
+Schema and migrations live in `supabase/migrations/`. Apply with the Supabase CLI:
+
+```bash
+supabase link --project-ref <project-ref>
+supabase db push
 ```
