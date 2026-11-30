@@ -268,6 +268,146 @@ h2 em { font-style: italic; }
 .join-section { background: var(--cream); display: grid; gap: 8vw; grid-template-columns: 0.82fr 1.18fr; }
 .join-intro h2 { margin: 30px 0; }
 .signup-form { display: grid; gap: 20px; max-width: 620px; }
+.application-picker {
+  align-content: start;
+  display: grid;
+  gap: 18px;
+}
+.application-cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+.application-card {
+  align-items: center;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  color: var(--charcoal);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font: inherit;
+  justify-content: center;
+  min-height: 230px;
+  padding: 18px;
+  position: relative;
+  text-align: center;
+  transition:
+    border 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.application-card:hover {
+  border-color: var(--burgundy);
+}
+.application-card.active {
+  border-color: var(--burgundy);
+}
+.application-card-check {
+  align-items: center;
+  background: var(--burgundy);
+  color: var(--cream);
+  display: flex;
+  height: 18px;
+  justify-content: center;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 18px;
+}
+.application-card-icon {
+  color: var(--burgundy);
+}
+.application-card-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.application-card-description {
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.application-form {
+  animation: reveal 0.25s ease both;
+  display: grid;
+  gap: 10px;
+}
+.application-iframe {
+  border: 0;
+  display: block;
+  width: 100%;
+}
+.application-toolbar {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+  padding-top: 14px;
+}
+.application-toolbar-text {
+  display: grid;
+}
+.application-toolbar-heading {
+  color: var(--charcoal);
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.application-toolbar-actions {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+.application-copy {
+  align-items: center;
+  background: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  color: var(--cream);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 13px;
+  gap: 6px;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 130px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+.application-copy:hover {
+  opacity: 0.92;
+}
+.application-open {
+  align-items: center;
+  color: var(--burgundy);
+  display: inline-flex;
+  font-size: 13px;
+  gap: 6px;
+  min-height: 40px;
+  text-decoration: none;
+}
+.application-open:hover {
+  text-decoration: underline;
+}
+@media (max-width: 520px) {
+  .application-cards {
+    grid-template-columns: 1fr;
+  }
+  .application-card {
+    min-height: 190px;
+  }
+  .application-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
 label, legend { color: var(--charcoal); font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
 input, select { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: var(--charcoal); display: block; margin-top: 8px; min-height: 44px; padding: 8px 0; width: 100%; }
 input::placeholder { color: rgba(38, 35, 33, 0.48); }
