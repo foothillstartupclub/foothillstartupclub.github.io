@@ -1,8 +1,5 @@
 # Foothill Startup Club
 
-Website for the Foothill Startup Club: a student-led space for curiosity,
-experimentation, and building projects.
-
 Live site: https://foothillstartupclub.github.io/
 
 ## Stack
