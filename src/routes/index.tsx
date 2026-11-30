@@ -1,11 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
+import {
+  type ComponentType,
+  type FormEvent,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import {
   ArrowUpRight,
-  Pencil,
   CalendarDays,
+  Check,
   ChevronUp,
   Clock3,
+  Copy,
   ExternalLink,
   Instagram,
   Linkedin,
@@ -13,6 +21,7 @@ import {
   LockKeyhole,
   Menu,
   MessageCircle,
+  Pencil,
   Plus,
   Trash2,
   UserRound,
@@ -90,6 +99,76 @@ const NAV_SECTIONS = [
   { id: "launchpad", label: "Startup Launchpad" },
 ] as const;
 
+type ApplicationKey = "founders" | "general";
+
+type ApplicationIconProps = { className?: string; size?: number };
+
+function FoundersIcon({ className, size = 48 }: ApplicationIconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <circle cx="9" cy="8" r="3" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M2.5 19c0-3 2.9-5.5 6.5-5.5s6.5 2.5 6.5 5.5v1H2.5z" />
+      <path d="M15.5 13.8c.5-.2 1-.3 1.5-.3 3 0 5.5 2 5.5 4.5v1h-4.6v-1c0-1.7-.9-3.2-2.4-4.2z" />
+    </svg>
+  );
+}
+
+function GeneralMemberIcon({ className, size = 48 }: ApplicationIconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <circle cx="8.5" cy="7" r="3.2" />
+      <path d="M2 19.5c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5v.5H2z" />
+      <path d="M17.4 12.8h1.6v3.2h3.2v1.6h-3.2v3.2h-1.6v-3.2h-3.2v-1.6h3.2z" />
+    </svg>
+  );
+}
+
+const APPLICATION_ORDER: ApplicationKey[] = ["founders", "general"];
+
+const APPLICATION_FORMS: Record<
+  ApplicationKey,
+  {
+    label: string;
+    description: string;
+    title: string;
+    height: number;
+    url: string;
+    icon: ComponentType<ApplicationIconProps>;
+  }
+> = {
+  founders: {
+    label: "Founders",
+    description: "Help build and shape the club.",
+    title: "Founders application form",
+    height: 1180,
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSeRK6IuP3Rptbocz5WuEqpfWiIXD4hgNQqTeXwKz4nIAs5UPA/viewform?embedded=true",
+    icon: FoundersIcon,
+  },
+  general: {
+    label: "General Members",
+    description: "Join the startup community.",
+    title: "General Members application form",
+    height: 1080,
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSe3dlOb4Nq7F-e5efc_N7TXebiyOboMP_ALUolFF8Esj7TljQ/viewform?embedded=true",
+    icon: GeneralMemberIcon,
+  },
+};
+
 function FoothillStartupClubPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
@@ -106,6 +185,8 @@ function FoothillStartupClubPage() {
   const [membershipOther, setMembershipOther] = useState("");
   const [referralSource, setReferralSource] = useState("");
   const [referralOther, setReferralOther] = useState("");
+  const [applicationKey, setApplicationKey] = useState<ApplicationKey | "">("");
+  const [copied, setCopied] = useState(false);
   const [officerMode, setOfficerMode] = useState(false);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
 
@@ -141,6 +222,30 @@ function FoothillStartupClubPage() {
     }
     setEmailStatus("You’re on the list. We’ll keep you posted.");
     setEmail("");
+  }
+
+  async function copyApplicationLink() {
+    if (!applicationKey) return;
+    const link = APPLICATION_FORMS[applicationKey].url.split("?")[0] ?? "";
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(link);
+      } else {
+        const area = document.createElement("textarea");
+        area.value = link;
+        area.setAttribute("readonly", "");
+        area.style.position = "absolute";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+      }
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   }
 
   async function submitSignup(event: FormEvent<HTMLFormElement>) {
@@ -419,142 +524,66 @@ function FoothillStartupClubPage() {
             </h2>
             <p>No perfect idea required. Tell us a little about yourself and we’ll take it from there.</p>
           </div>
-          <form className="signup-form" onSubmit={submitSignup}>
-            <label>
-              Full name
-              <input name="full_name" required minLength={2} placeholder="Your name" />
-            </label>
-            <label>
-              Email
-              <input name="signup_email" required type="email" placeholder="you@example.com" />
-            </label>
-            <fieldset>
-              <legend>Are you working on a project or startup idea?</legend>
-              <div className="choice-row">
-                <label className={workingOnProject ? "choice active" : "choice"}>
-                  <input
-                    type="radio"
-                    name="working_on_project"
-                    checked={workingOnProject}
-                    onChange={() => setWorkingOnProject(true)}
-                  />{" "}
-                  Yes
-                </label>
-                <label className={!workingOnProject ? "choice active" : "choice"}>
-                  <input
-                    type="radio"
-                    name="working_on_project"
-                    checked={!workingOnProject}
-                    onChange={() => setWorkingOnProject(false)}
-                  />{" "}
-                  No
-                </label>
-              </div>
-            </fieldset>
-            {workingOnProject && (
-              <fieldset className="reveal-field">
-                <legend>Are you a founder or a team member?</legend>
-                <div className="choice-row">
-                  <label className="choice">
-                    <input type="radio" name="project_role" value="founder" required /> Founder
-                  </label>
-                  <label className="choice">
-                    <input type="radio" name="project_role" value="team_member" required /> Team member
-                  </label>
+          <div className="application-picker">
+            <div className="application-cards">
+              {APPLICATION_ORDER.map((key) => {
+                const application = APPLICATION_FORMS[key];
+                const selected = applicationKey === key;
+                const Icon = application.icon;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={selected ? "application-card active" : "application-card"}
+                    aria-pressed={selected}
+                    onClick={() => {
+                      setApplicationKey(key);
+                      setCopied(false);
+                    }}
+                  >
+                    {selected && (
+                      <span className="application-card-check" aria-hidden="true">
+                        <Check size={12} />
+                      </span>
+                    )}
+                    <Icon className="application-card-icon" size={48} />
+                    <span className="application-card-title">{application.label}</span>
+                    <span className="application-card-description">{application.description}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {applicationKey && (
+              <div className="application-form" key={applicationKey}>
+                <iframe
+                  className="application-iframe"
+                  src={APPLICATION_FORMS[applicationKey].url}
+                  title={APPLICATION_FORMS[applicationKey].title}
+                  style={{ height: APPLICATION_FORMS[applicationKey].height }}
+                  loading="lazy"
+                />
+                <div className="application-toolbar">
+                  <div className="application-toolbar-text">
+                    <p className="application-toolbar-heading">Share this application</p>
+                  </div>
+                  <div className="application-toolbar-actions">
+                    <button type="button" className="application-copy" onClick={copyApplicationLink}>
+                      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                      {copied ? "Link copied!" : "Copy link"}
+                    </button>
+                    <a
+                      className="application-open"
+                      href={APPLICATION_FORMS[applicationKey].url.split("?")[0]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open form <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-              </fieldset>
-            )}
-            <fieldset>
-              <legend>I want to join as</legend>
-              <div className="choice-stack">
-                <label className={membershipType === "founder" ? "choice active" : "choice"}>
-                  <input
-                    type="radio"
-                    name="membership_type"
-                    value="founder"
-                    checked={membershipType === "founder"}
-                    onChange={() => setMembershipType("founder")}
-                    required
-                  />{" "}
-                  Founder with an idea
-                </label>
-                <label className={membershipType === "general_member" ? "choice active" : "choice"}>
-                  <input
-                    type="radio"
-                    name="membership_type"
-                    value="general_member"
-                    checked={membershipType === "general_member"}
-                    onChange={() => setMembershipType("general_member")}
-                  />{" "}
-                  General member interested in startups
-                </label>
-                <label className={membershipType === "other" ? "choice active" : "choice"}>
-                  <input
-                    type="radio"
-                    name="membership_type"
-                    value="other"
-                    checked={membershipType === "other"}
-                    onChange={() => setMembershipType("other")}
-                  />{" "}
-                  Other…
-                </label>
               </div>
-              {membershipType === "other" && (
-                <input
-                  className="other-input"
-                  value={membershipOther}
-                  onChange={(event) => setMembershipOther(event.target.value)}
-                  required
-                  placeholder="Tell us how you’d like to join"
-                />
-              )}
-            </fieldset>
-            <fieldset>
-              <legend>How did you find out about us?</legend>
-              <div className="choice-stack">
-                {["Website", "Flyers", "Word of mouth", "Class"].map((source) => (
-                  <label key={source} className={referralSource === source ? "choice active" : "choice"}>
-                    <input
-                      type="radio"
-                      name="referral_source"
-                      value={source}
-                      checked={referralSource === source}
-                      onChange={() => setReferralSource(source)}
-                      required={source === "Website"}
-                    />{" "}
-                    {source}
-                  </label>
-                ))}
-                <label className={referralSource === "other" ? "choice active" : "choice"}>
-                  <input
-                    type="radio"
-                    name="referral_source"
-                    value="other"
-                    checked={referralSource === "other"}
-                    onChange={() => setReferralSource("other")}
-                  />{" "}
-                  Other…
-                </label>
-              </div>
-              {referralSource === "other" && (
-                <input
-                  className="other-input"
-                  value={referralOther}
-                  onChange={(event) => setReferralOther(event.target.value)}
-                  required
-                  placeholder="Tell us how you found us"
-                />
-              )}
-            </fieldset>
-            <button className="button button-burgundy" type="submit">
-              Submit Application <ArrowUpRight size={17} />
-            </button>
-            {signupStatus && (
-              <p className={signupStatus.startsWith("You") ? "form-message success" : "form-message error"} role="status">
-                {signupStatus}
-              </p>
             )}
-          </form>
+          </div>
         </section>
 
         <section id="email-list" className="email-section">
