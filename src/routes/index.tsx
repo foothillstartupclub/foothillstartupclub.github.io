@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import {
+  ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Check,
@@ -47,6 +48,7 @@ import {
   subscribeEmail,
   submitSignup as submitSignupRecord,
 } from "@/services/clubData";
+import { WinterVideoHero } from "@/components/WinterVideoHero";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -176,9 +178,7 @@ function FoothillStartupClubPage() {
   const [loading, setLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [email, setEmail] = useState("");
-  const [heroEmail, setHeroEmail] = useState("");
   const [emailStatus, setEmailStatus] = useState("");
-  const [heroEmailStatus, setHeroEmailStatus] = useState("");
   const [signupStatus, setSignupStatus] = useState("");
   const [workingOnProject, setWorkingOnProject] = useState(false);
   const [membershipType, setMembershipType] = useState("");
@@ -284,7 +284,7 @@ function FoothillStartupClubPage() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Foothill Startup Club home">
-          <img className="brand-crest" src="/header-crest.svg" alt="Foothill Startup Club crest" />
+          <img className="brand-crest" src="/header-crest-black-header.svg" alt="Foothill Startup Club crest" />
           <span>
             Foothill
             <br />
@@ -312,62 +312,7 @@ function FoothillStartupClubPage() {
       </header>
 
       <main id="top">
-        <section className="hero-section">
-          <div className="hero-copy">
-            <h1>
-              Foothill
-              <br className="hero-title-break" />{" "}
-              <em>Startup Club</em>
-            </h1>
-            <p className="hero-description">
-              Turning ideas into reality.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-cream" href="#join">
-                Join the Club <ArrowUpRight size={17} />
-              </a>
-              <form
-                className="hero-email-form"
-                onSubmit={async (event) => {
-                  event.preventDefault();
-                  setHeroEmailStatus("");
-                  const { error } = await subscribeEmail(heroEmail);
-                  if (error) {
-                    setHeroEmailStatus("Could not join the email list.");
-                    return;
-                  }
-                  setHeroEmailStatus("You’re on the list.");
-                  setHeroEmail("");
-                }}
-              >
-                <label className="sr-only" htmlFor="hero-email">
-                  Email address
-                </label>
-                <input
-                  id="hero-email"
-                  type="email"
-                  value={heroEmail}
-                  onChange={(event) => setHeroEmail(event.target.value)}
-                  required
-                  placeholder="Your email"
-                />
-                <button className="text-link light-link" type="submit">
-                  Join Our Email List <ArrowUpRight size={17} />
-                </button>
-                {heroEmailStatus && (
-                  <span className="hero-email-status" role="status">
-                    {heroEmailStatus}
-                  </span>
-                )}
-              </form>
-            </div>
-          </div>
-          <div className="hero-crest-wrap">
-            <div className="crest-tile">
-              <img src="/foothill_startup_club_logo_vector.svg" alt="Foothill Startup Club crest" />
-            </div>
-          </div>
-        </section>
+        <WinterVideoHero />
 
         <section id="about" className="section about-section">
           <div className="section-kicker">01 / About the club</div>
@@ -549,6 +494,10 @@ function FoothillStartupClubPage() {
                     <Icon className="application-card-icon" size={48} />
                     <span className="application-card-title">{application.label}</span>
                     <span className="application-card-description">{application.description}</span>
+                    <span className="application-card-action">
+                      {selected ? "Selected" : "Select application"}
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </span>
                   </button>
                 );
               })}

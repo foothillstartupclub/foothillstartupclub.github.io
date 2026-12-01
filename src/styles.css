@@ -180,17 +180,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #1b929b; outline-offset: 3px; }
 
 .site-shell { overflow: hidden; }
-.site-header { align-items: center; background: var(--cream); display: flex; justify-content: space-between; min-height: 106px; padding: 18px max(clamp(24px, 5vw, 64px), calc((100vw - var(--page-max)) / 2)); position: relative; z-index: 10; }
-.brand { align-items: center; display: flex; font-family: "Montserrat", sans-serif; font-size: 17px; font-weight: 600; line-height: 1.05; }
+.site-header { align-items: center; background: #000; display: flex; justify-content: space-between; min-height: 106px; padding: 18px max(clamp(24px, 5vw, 64px), calc((100vw - var(--page-max)) / 2)); position: relative; z-index: 10; }
+.brand { align-items: center; color: var(--cream); display: flex; font-family: "Montserrat", sans-serif; font-size: 17px; font-weight: 600; line-height: 1.05; }
 .brand-crest { border-radius: 8px; display: block; height: 40px; margin-right: 10px; object-fit: contain; width: auto; }
 .brand em, h1 em, h2 em { font-family: Georgia, serif; font-weight: 400; }
-.main-nav { align-items: center; display: flex; gap: clamp(16px, 2.2vw, 34px); font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600; }
-.main-nav a:not(.nav-cta):hover, .social-links a:hover { color: var(--burgundy); }
+.main-nav { align-items: center; color: var(--ivory); display: flex; gap: clamp(16px, 2.2vw, 34px); font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 600; }
+.main-nav a:not(.nav-cta):hover, .social-links a:hover { color: var(--gold); }
 .nav-cta, .button { align-items: center; display: inline-flex; gap: 10px; justify-content: center; transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease; }
 .nav-cta { background: var(--burgundy); color: var(--ivory); padding: 13px 18px; }
 .nav-cta:hover, .button-burgundy:hover { background: var(--oxblood); transform: translateY(-2px); }
 .button-burgundy { background: var(--burgundy); color: var(--ivory); }
-.mobile-menu-button { background: none; border: 0; color: var(--burgundy); display: none; padding: 8px; }
+.mobile-menu-button { background: none; border: 0; color: var(--ivory); display: none; padding: 8px; }
 .hero-section { background: var(--burgundy); color: var(--ivory); display: grid; grid-template-columns: minmax(0, 820px) minmax(0, 480px); justify-content: center; column-gap: clamp(40px, calc(150px - 7vw), 110px); min-height: 690px; padding: clamp(64px, 9vw, 128px) clamp(24px, 7vw, 92px) 24px; position: relative; }
 .hero-copy { align-self: center; max-width: 820px; padding-bottom: 90px; }
 .eyebrow, .section-kicker { font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
@@ -214,6 +214,62 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .text-link { align-items: center; display: inline-flex; font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 700; gap: 8px; }
 .light-link:hover, .dark-link:hover { gap: 13px; }
 .hero-crest-wrap { align-self: center; justify-self: center; max-width: clamp(280px, 34vw, 480px); padding: 8px 0; transform: translateY(calc((24px - clamp(64px, 9vw, 128px)) / 2)); width: 100%; }
+.winter-hero {
+  align-items: center;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - 106px);
+  overflow: hidden;
+  position: relative;
+}
+.winter-hero-stage {
+  aspect-ratio: 9 / 16;
+  height: min(calc(100vh - 106px), 1200px);
+  max-width: 100%;
+  position: relative;
+}
+.winter-hero-video {
+  background: #000;
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+.winter-hero-signup {
+  align-items: center;
+  background: var(--burgundy);
+  bottom: clamp(20px, 7%, 64px);
+  color: var(--cream);
+  display: inline-flex;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 8px;
+  letter-spacing: 0.02em;
+  left: 50%;
+  padding: 14px 22px;
+  position: absolute;
+  transform: translateX(-50%);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.winter-hero-signup:hover {
+  background: var(--oxblood);
+  transform: translateX(-50%) translateY(-2px);
+}
+@media (max-width: 640px) {
+  .winter-hero {
+    min-height: calc(100svh - 82px);
+  }
+  .winter-hero-stage {
+    aspect-ratio: auto;
+    height: calc(100svh - 82px);
+    width: 100%;
+  }
+  .winter-hero-signup {
+    bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
 .crest-tile { background: transparent; }
 .crest-tile img { display: block; height: auto; object-fit: contain; width: 100%; }
 .section { padding: clamp(72px, 10vw, 130px) max(clamp(24px, 7vw, 92px), calc((100vw - var(--page-max)) / 2)); }
@@ -299,7 +355,15 @@ h2 em { font-style: italic; }
     color 0.2s;
 }
 .application-card:hover {
+  background: var(--cream);
   border-color: var(--burgundy);
+}
+.application-card:hover .application-card-action svg {
+  transform: translateX(3px);
+}
+.application-card:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 3px;
 }
 .application-card.active {
   border-color: var(--burgundy);
@@ -329,6 +393,20 @@ h2 em { font-style: italic; }
   font-size: 16px;
   line-height: 1.5;
   opacity: 0.85;
+}
+.application-card-action {
+  align-items: center;
+  color: var(--burgundy);
+  display: inline-flex;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 4px;
+  letter-spacing: 0.02em;
+  margin-top: 4px;
+}
+.application-card-action svg {
+  transition: transform 0.2s ease;
 }
 .application-form {
   animation: reveal 0.25s ease both;
@@ -468,7 +546,7 @@ fieldset legend { margin-bottom: 10px; padding: 0; }
   .site-header { min-height: 82px; padding: 12px 20px; }
   .brand { font-size: 14px; }
   .mobile-menu-button { display: block; }
-  .main-nav { align-items: stretch; background: var(--cream); display: none; flex-direction: column; gap: 0; left: 0; padding: 12px 20px 22px; position: absolute; right: 0; top: 82px; }
+  .main-nav { align-items: stretch; background: #000; display: none; flex-direction: column; gap: 0; left: 0; padding: 12px 20px 22px; position: absolute; right: 0; top: 82px; }
   .main-nav.is-open { display: flex; }
   .main-nav a { padding: 13px 0; }
   .nav-cta { margin-top: 6px; padding: 14px; }
