@@ -229,7 +229,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   max-width: 100%;
   position: relative;
 }
+.winter-hero-media {
+  height: 92%;
+  position: relative;
+  width: 100%;
+}
 .winter-hero-video {
+  background: #000;
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+.winter-hero-video.is-hidden {
+  display: none;
+}
+.winter-hero-fallback {
   background: #000;
   display: block;
   height: 100%;
@@ -257,6 +272,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: var(--oxblood);
   transform: translateX(-50%) translateY(-2px);
 }
+.winter-hero-play {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.66);
+  border: 1px solid rgba(244, 240, 232, 0.5);
+  color: var(--ivory);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  gap: 10px;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  left: 50%;
+  min-height: 64px;
+  padding: 16px 24px;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: background 0.2s ease, border 0.2s ease, transform 0.2s ease;
+  width: min(240px, calc(100% - 48px));
+}
+.winter-hero-play svg {
+  height: 22px;
+  width: 22px;
+}
+.winter-hero-play:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  transform: translate(-50%, -50%) translateY(-2px);
+}
+.winter-hero-play:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 3px;
+}
 @media (max-width: 640px) {
   .winter-hero {
     min-height: calc(100svh - 82px);
@@ -268,6 +318,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
   .winter-hero-signup {
     bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .winter-hero-play {
+    font-size: 16px;
+    min-height: 60px;
+    top: 50%;
   }
 }
 .crest-tile { background: transparent; }
