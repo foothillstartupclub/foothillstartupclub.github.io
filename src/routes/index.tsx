@@ -93,6 +93,27 @@ const emptyEvent: EventDraft = {
 const emptyProject: ProjectDraft = { title: "", description: "", status: "" };
 const emptyOfficer: OfficerDraft = { name: "", role: "", bio: "", photo_url: "", display_order: 0 };
 
+const STATIC_OFFICERS = [
+  { name: "Jacob Effertz", bio: "" },
+  { name: "Vansh Shah", bio: "" },
+  { name: "Janelle Palomo", bio: "" },
+  { name: "Mukund Varshney", bio: "" },
+] as const;
+
+const STATIC_PAST_EVENTS: EventItem[] = [
+  {
+    id: "static-pilot-class",
+    title: "Interactive Pilot Class",
+    description: "A guest speaker joined us for a discussion about Startup Launchpad and an overview of an actual startup class offered by Foothill and taught by a professor.",
+    event_date: "2024-11-24",
+    start_time: "12:30",
+    end_time: "13:30",
+    timezone: "America/Los_Angeles",
+    location: "BSS Lounge, Room 3202",
+    registration_url: null,
+  },
+];
+
 const NAV_SECTIONS = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
@@ -341,15 +362,13 @@ function FoothillStartupClubPage() {
         <section id="projects" className="section projects-section">
           <div className="section-heading">
             <div className="section-kicker">02 / Projects</div>
-            <p>Current ideas, open questions, and ways to get involved.</p>
           </div>
           {loading ? (
             <div className="empty-state">Loading projects…</div>
           ) : projects.length === 0 ? (
-            <div className="empty-state">
-              <Plus size={18} />
-              <span>Projects will appear here as members begin building together.</span>
-              <a href="#join">Bring an idea</a>
+            <div className="empty-state winter-teaser">
+              <p className="winter-teaser-label">[ WINTER '27 ]</p>
+              <p className="winter-teaser-main">PROJECTS ARE BREWING 👀</p>
             </div>
           ) : (
             <div className="project-list">
@@ -373,7 +392,6 @@ function FoothillStartupClubPage() {
         <section id="events" className="section events-section">
           <div className="section-heading">
             <div className="section-kicker">03 / Events</div>
-            <p>Come by, ask questions, and meet the people making things happen.</p>
           </div>
           <div className="events-columns">
             <div>
@@ -381,7 +399,10 @@ function FoothillStartupClubPage() {
               {loading ? (
                 <div className="empty-state">Loading events…</div>
               ) : upcomingEvents.length === 0 ? (
-                <div className="empty-state compact">New events will be posted here soon.</div>
+                <div className="empty-state winter-teaser">
+                  <p className="winter-teaser-label">[ WINTER '27 ]</p>
+                  <p className="winter-teaser-main">SOMETHING'S IN THE WORKS 👀</p>
+                </div>
               ) : (
                 <div className="event-list">
                   {upcomingEvents.map((item) => (
@@ -393,7 +414,11 @@ function FoothillStartupClubPage() {
             <div>
               <h3 className="subsection-title muted-title">Past events</h3>
               {pastEvents.length === 0 ? (
-                <div className="empty-state compact">Your event archive will live here.</div>
+                <div className="event-list past-list">
+                  {STATIC_PAST_EVENTS.map((item) => (
+                    <EventCard key={item.id} event={item} past />
+                  ))}
+                </div>
               ) : (
                 <div className="event-list past-list">
                   {pastEvents.map((item) => (
@@ -408,30 +433,17 @@ function FoothillStartupClubPage() {
         <section id="officers" className="section officers-section">
           <div className="section-heading">
             <div className="section-kicker">04 / Officers</div>
-            <p>The people helping make room for the next idea.</p>
           </div>
-          {officers.length === 0 ? (
-            <div className="empty-state">Officer profiles will be added here soon.</div>
-          ) : (
-            <div className="officer-list">
-              {officers.map((officer) => (
-                <article className="officer-row" key={officer.id}>
-                  {officer.photo_url ? (
-                    <img src={officer.photo_url} alt="" />
-                  ) : (
-                    <div className="officer-placeholder">
-                      <UserRound size={22} />
-                    </div>
-                  )}
-                  <div>
-                    <h3>{officer.name}</h3>
-                    <p className="officer-role">{officer.role}</p>
-                    <p>{officer.bio || "Bio coming soon."}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+          <div className="officer-cards">
+            {STATIC_OFFICERS.map((officer) => (
+              <article key={officer.name} className="officer-card">
+                <h3 className="officer-name">{officer.name}</h3>
+                {officer.bio && (
+                  <p className="officer-bio">{officer.bio}</p>
+                )}
+              </article>
+            ))}
+          </div>
         </section>
 
         <section id="launchpad" className="launchpad-section">

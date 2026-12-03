@@ -339,9 +339,12 @@ h2 em { font-style: italic; }
 .about-grid .lead { font-size: 20px; line-height: 1.6; }
 .dark-link { color: var(--burgundy); }
 .projects-section { background: var(--ivory); }
-.empty-state { align-items: center; border-bottom: 1px solid var(--line); color: rgba(38, 35, 33, 0.64); display: flex; gap: 12px; justify-content: center; min-height: 160px; padding: 32px; text-align: center; }
+.empty-state { align-items: center; border-bottom: 1px solid var(--line); color: rgba(38, 35, 33, 0.64); display: flex; flex-direction: column; gap: 12px; justify-content: center; min-height: 160px; padding: 32px; text-align: center; }
 .empty-state a { color: var(--burgundy); font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 700; text-decoration: underline; }
 .empty-state.compact { justify-content: flex-start; min-height: 100px; padding: 24px 0; }
+.winter-teaser { border-bottom: none; min-height: 200px; }
+.winter-teaser-label { color: var(--burgundy); font-family: "Space Mono", "Courier New", monospace; font-size: clamp(11px, 1.2vw, 13px); font-weight: 400; letter-spacing: 0.15em; margin: 0 0 8px; text-transform: uppercase; }
+.winter-teaser-main { color: var(--charcoal); font-family: "Space Mono", "Courier New", monospace; font-size: clamp(20px, 3vw, 28px); font-weight: 400; letter-spacing: 0.05em; line-height: 1.2; margin: 0; text-transform: uppercase; }
 .project-list { margin-top: 30px; }
 .project-row { align-items: center; border-bottom: 1px solid var(--line); display: grid; gap: 24px; grid-template-columns: 45px 1fr auto 36px; padding: 28px 0; }
 .row-number { color: var(--gold); font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 700; }
@@ -365,11 +368,42 @@ h2 em { font-style: italic; }
 .event-actions a:hover { text-decoration: underline; }
 .past-list { opacity: 0.64; }
 .officers-section { background: var(--ivory); }
-.officer-list { display: grid; gap: 0 70px; grid-template-columns: 1fr 1fr; margin-top: 48px; }
-.officer-row { border-top: 1px solid var(--line); display: grid; gap: 20px; grid-template-columns: 74px 1fr; padding: 24px 0; }
-.officer-row img, .officer-placeholder { height: 74px; object-fit: cover; width: 74px; }
-.officer-placeholder { align-items: center; background: var(--burgundy); color: var(--ivory); display: flex; justify-content: center; }
-.officer-role { color: var(--burgundy) !important; font-family: "Montserrat", sans-serif; font-size: 11px !important; font-weight: 700; margin-bottom: 10px !important; text-transform: uppercase; }
+.officer-cards {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 48px;
+}
+.officer-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: clamp(20px, 2.5vw, 28px);
+  text-align: center;
+}
+.officer-name {
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 400;
+  margin: 0 0 10px;
+  color: var(--charcoal);
+}
+.officer-bio {
+  color: rgba(38, 35, 33, 0.68);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+@media (max-width: 1024px) {
+  .officer-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .officer-cards {
+    grid-template-columns: 1fr;
+  }
+}
 .launchpad-section { background: var(--oxblood); color: var(--ivory); display: grid; gap: 8vw; grid-template-columns: 1fr 1fr; padding: clamp(72px, 10vw, 130px) clamp(24px, 7vw, 92px); }
 .launchpad-section .section-kicker { color: var(--gold); margin-bottom: 38px; }
 .launchpad-section h2 { font-size: clamp(46px, 6vw, 82px); }
