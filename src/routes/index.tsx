@@ -348,10 +348,6 @@ function FoothillStartupClubPage() {
                 Foothill Startup Club is a student-led space for curiosity, experimentation, and making things with
                 other people.
               </p>
-              <p>
-                You don’t need a startup, a polished pitch, or prior experience to join. Bring a question, an early
-                idea, or simply an interest in seeing what you can build.
-              </p>
               <a className="text-link dark-link" href="#join">
                 Find your place here <ArrowUpRight size={16} />
               </a>
@@ -479,7 +475,6 @@ function FoothillStartupClubPage() {
               <br />
               <em>where you are.</em>
             </h2>
-            <p>No perfect idea required. Tell us a little about yourself and we’ll take it from there.</p>
           </div>
           <div className="application-picker">
             <div className="application-cards">
